@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensagens VisioPro Solar</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #0a1628; color: #f2f2f2; }
+  header { background: #0d1b33; border-bottom: 3px solid #c9a227; padding: 20px 16px; text-align: center; }
+  header h1 { margin: 0; font-size: 1.5rem; color: #fff; }
+  header h1 span { color: #d4af37; }
+  header p { margin: 8px 0 0; color: #b8c4d6; font-size: 0.95rem; }
+  main { max-width: 720px; margin: 0 auto; padding: 16px; }
+  section { margin-bottom: 28px; }
+  h2 { color: #d4af37; font-size: 1.15rem; border-bottom: 1px solid #2a3d5c; padding-bottom: 6px; }
+  label { display: block; font-size: 0.9rem; color: #b8c4d6; margin: 10px 0 4px; }
+  input[type="text"], input[type="search"] { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #2a3d5c; background: #12233f; color: #fff; font-size: 1rem; }
+  input::placeholder { color: #7d8ea8; }
+  .video-card { background: #12233f; border: 1px solid #2a3d5c; border-radius: 12px; padding: 14px; text-align: center; }
+  .video-card video { width: 100%; max-width: 360px; border-radius: 10px; display: block; margin: 0 auto 12px; }
+  .download { display: inline-block; background: #c9a227; color: #0a1628; font-weight: 700; text-decoration: none; padding: 12px 20px; border-radius: 8px; }
+  .steps { text-align: left; color: #b8c4d6; font-size: 0.92rem; line-height: 1.6; }
+  .msg-card { background: #12233f; border: 1px solid #2a3d5c; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+  .msg-card h3 { margin: 0 0 4px; font-size: 1rem; color: #fff; }
+  .msg-card .desc { margin: 0 0 10px; color: #b8c4d6; font-size: 0.88rem; }
+  .msg-text { background: #0a1628; border: 1px solid #2a3d5c; border-radius: 8px; padding: 12px; white-space: pre-wrap; font-size: 0.95rem; line-height: 1.5; margin: 0 0 12px; }
+  .copy-btn { width: 100%; background: #c9a227; color: #0a1628; border: none; font-weight: 700; font-size: 1rem; padding: 13px; border-radius: 8px; cursor: pointer; }
+  .copy-btn.copied { background: #2e9e5b; color: #fff; }
+  .contact { background: #12233f; border: 1px solid #2a3d5c; border-radius: 10px; padding: 12px; margin-bottom: 10px; }
+  .contact .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .contact .name { font-weight: 700; }
+  .badge { background: #c9a227; color: #0a1628; font-weight: 700; font-size: 0.8rem; border-radius: 20px; padding: 3px 10px; white-space: nowrap; }
+  .contact .meta { color: #b8c4d6; font-size: 0.9rem; margin: 6px 0 10px; }
+  .wa-btn { display: block; text-align: center; background: #25d366; color: #0a1628; font-weight: 700; text-decoration: none; padding: 11px; border-radius: 8px; }
+  .wa-btn.disabled { background: #2a3d5c; color: #7d8ea8; pointer-events: none; }
+  .agreements { background: #12233f; border: 1px solid #c9a227; border-radius: 12px; padding: 14px; }
+  .agreements ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+  .count { color: #b8c4d6; font-size: 0.9rem; }
+  footer { text-align: center; color: #7d8ea8; font-size: 0.85rem; padding: 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Mensagens <span>VisioPro Solar</span></h1>
+  <p>Preencha o nome da pessoa e da usina uma vez só — as mensagens abaixo se preenchem sozinhas. Depois é só copiar e colar no WhatsApp.</p>
+</header>
+<main>
+
+  <section>
+    <h2>Preencher antes de copiar</h2>
+    <label for="nome">Nome da pessoa</label>
+    <input type="text" id="nome" placeholder="Ex.: Ana" autocomplete="off">
+    <label for="usina">Nome da usina</label>
+    <input type="text" id="usina" placeholder="Ex.: Sunara" autocomplete="off">
+    <p class="count">Se não souber o nome da pessoa, deixe em branco: a mensagem fica com [Nome] para você completar ao colar.</p>
+  </section>
+
+  <section>
+    <h2>Vídeo para mandar junto</h2>
+    <div class="video-card">
+      <video controls poster="poster.jpg" preload="metadata">
+        <source src="video.mp4" type="video/mp4">
+        Seu navegador não suporta vídeo.
+      </video>
+      <p><a class="download" href="video.mp4" download="visiopro-solar-lunna-16s.mp4">Baixar vídeo (.mp4)</a></p>
+      <div class="steps">
+        <strong>Para enviar texto e vídeo juntos:</strong>
+        <ol>
+          <li>Copie a mensagem abaixo.</li>
+          <li>Baixe o vídeo no celular.</li>
+          <li>No WhatsApp, cole a mensagem e anexe o vídeo.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Primeiro contato</h2>
+    <div id="msgs-primeiro"></div>
+  </section>
+
+  <section>
+    <h2>Retomadas</h2>
+    <div id="msgs-retomada"></div>
+  </section>
+
+  <section>
+    <h2>Os 20 contatos</h2>
+    <p class="count">20 contatos — 11 com WhatsApp e 9 sem telefone (vão por site ou Instagram). Versão A para os 7 primeiros, B para os 7 seguintes e C para os 6 últimos.</p>
+    <input type="search" id="busca" placeholder="Buscar por nome ou cidade..." autocomplete="off">
+    <br><br>
+    <div id="contatos"></div>
+  </section>
+
+  <section>
+    <h2>Combinados</h2>
+    <div class="agreements">
+      <ul>
+        <li>Demonstração de 20 minutos.</li>
+        <li>Preço: R$ 2.000 de implantação + R$ 6 por cliente.</li>
+        <li>Não citar o caso do Helder até os números e o depoimento estarem prontos.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<footer>VisioPro Solar — Usina no Automático</footer>
+
+<script>
+const TEMPLATES = [
+  { id: "A", grupo: "primeiro", titulo: "Versão A — Primeiro contato", desc: "Dor: fatura manual. Para os contatos 1 a 7.", texto: "Olá, [Nome], tudo bem? Aqui é a Maiara, da VisioPro Solar.\n\nVi que a [Usina] trabalha com geração compartilhada na Bahia. Hoje vocês ainda montam a fatura de cada cliente à mão, em planilha?\n\nNo VisioPro Solar a conta da Coelba chega no e-mail e a fatura do cliente sai sozinha, com cobrança por Pix e boleto e baixa automática.\n\nPosso te mostrar em uma demonstração de 20 minutos? É só me dizer um horário nesta semana." },
+  { id: "B", grupo: "primeiro", titulo: "Versão B — Primeiro contato", desc: "Caminho do e-mail à fatura. Para os contatos 8 a 14.", texto: "Olá, [Nome], aqui é a Maiara, da VisioPro Solar.\n\nA conta da Coelba chega no e-mail e a fatura do seu cliente sai sozinha: o sistema identifica o cliente pela UC, calcula bandeira e desconto, e envia por WhatsApp e e-mail, com baixa automática.\n\nSem digitação e sem erro de cálculo. Feito para usina pequena: R$ 2.000 de implantação + R$ 6 por cliente, com suporte local no WhatsApp.\n\nQuer uma demonstração de 20 minutos? Me diz um dia e horário que funciona para você." },
+  { id: "C", grupo: "primeiro", titulo: "Versão C — Primeiro contato", desc: "Curta, para quem já conhece o problema. Para os contatos 15 a 20.", texto: "Olá, [Nome], tudo bem? Maiara, da VisioPro Solar.\n\nA fatura dos seus clientes ainda sai em planilha? A gente automatiza isso: do e-mail da Coelba até a fatura no WhatsApp do cliente, com cobrança e baixa automáticas.\n\nTopa uma demo de 20 minutos nesta semana?" },
+  { id: "R1", grupo: "retomada", titulo: "Retomada 1", desc: "2 a 3 dias depois, sem resposta.", texto: "Oi, [Nome], só retomando minha mensagem. Sei que a rotina de usina é corrida, então vou direto: em 20 minutos te mostro a fatura saindo sozinha, do e-mail da Coelba até o WhatsApp do cliente.\n\nQuer que eu reserve um horário amanhã ou depois?" },
+  { id: "R2", grupo: "retomada", titulo: "Retomada 2", desc: "7 dias depois, sem resposta (última).", texto: "Oi, [Nome], última mensagem por aqui. Se a fatura manual não é um problema aí na [Usina], sem problema nenhum — só me avisa e não te chamo mais.\n\nSe for, a demonstração de 20 minutos continua de pé. É só me dizer um horário." }
+];
+
+const CONTATOS = [
+  { n: 1,  nome: "Evolua Energia", cidade: "Irecê", telefone: "(31) 4004-3150", wa: "553140043150", versao: "A", obs: "Checar antes de abordar: há relatos negativos no Reclame Aqui." },
+  { n: 2,  nome: "Trinity Energias Renováveis", cidade: "Irecê", telefone: null, wa: null, versao: "A", obs: "Tentar via site/formulário ou contato da Evolua." },
+  { n: 3,  nome: "Nextron", cidade: "Bahia", telefone: null, wa: null, versao: "A", obs: "Tentar via site." },
+  { n: 4,  nome: "Sunara", cidade: "Salvador", telefone: "(11) 93214-5806", wa: "5511932145806", versao: "A", obs: "" },
+  { n: 5,  nome: "Economy Energy", cidade: "Bahia", telefone: null, wa: null, versao: "A", obs: "Tentar via site." },
+  { n: 6,  nome: "Comerc Energia", cidade: "Bahia", telefone: null, wa: null, versao: "A", obs: "Tentar via site / @vemsercomerc." },
+  { n: 7,  nome: "Gedisa Energia — via Grupo É", cidade: "Itarantim", telefone: "(73) 98129-6200", wa: "5573981296200", versao: "A", obs: "" },
+  { n: 8,  nome: "Aliança Solar", cidade: "Salvador", telefone: null, wa: null, versao: "B", obs: "Tentar via site." },
+  { n: 9,  nome: "Energia Solar Bahia", cidade: "Salvador", telefone: "(71) 98350-8448", wa: "5571983508448", versao: "B", obs: "" },
+  { n: 10, nome: "Órigo Energia", cidade: "Bahia", telefone: "(31) 4003-4498", wa: "553140034498", versao: "B", obs: "" },
+  { n: 11, nome: "Sol Online", cidade: "Salvador", telefone: "(71) 99653-4933", wa: "5571996534933", versao: "B", obs: "" },
+  { n: 12, nome: "Prime Energy", cidade: "Bahia", telefone: null, wa: null, versao: "B", obs: "Tentar via site." },
+  { n: 13, nome: "Target SIM — Grupo Target", cidade: "Tucano", telefone: null, wa: null, versao: "B", obs: "Tentar via site." },
+  { n: 14, nome: "Lemon Energia", cidade: "Bahia", telefone: "(11) 93503-0853", wa: "5511935030853", versao: "B", obs: "" },
+  { n: 15, nome: "Conger Energia", cidade: "Salvador", telefone: "(71) 3599-5342", wa: "557135995342", versao: "C", obs: "" },
+  { n: 16, nome: "iGreen Energy", cidade: "Salvador", telefone: null, wa: null, versao: "C", obs: "Tentar via site / @igreen.energy." },
+  { n: 17, nome: "Serena Energia", cidade: "Bahia", telefone: "+55 11 97515-0658", wa: "5511975150658", versao: "C", obs: "" },
+  { n: 18, nome: "Raízen Power", cidade: "São Félix", telefone: "(19) 3401-2300", wa: "551934012300", versao: "C", obs: "" },
+  { n: 19, nome: "Bulbe Energia", cidade: "Bahia", telefone: null, wa: null, versao: "C", obs: "Tentar via site." },
+  { n: 20, nome: "Grupo BCM / BCM Solar", cidade: "Irecê", telefone: "(74) 99921-8728", wa: "5574999218728", versao: "C", obs: "" }
+];
+
+function preencher(texto) {
+  const nome = document.getElementById("nome").value.trim();
+  const usina = document.getElementById("usina").value.trim();
+  return texto
+    .replaceAll("[Nome]", nome || "[Nome]")
+    .replaceAll("[Usina]", usina || "[Usina]");
+}
+
+function renderMsgs() {
+  for (const grupo of ["primeiro", "retomada"]) {
+    const el = document.getElementById(grupo === "primeiro" ? "msgs-primeiro" : "msgs-retomada");
+    el.innerHTML = "";
+    for (const t of TEMPLATES.filter(x => x.grupo === grupo)) {
+      const card = document.createElement("div");
+      card.className = "msg-card";
+      const h = document.createElement("h3"); h.textContent = t.titulo;
+      const d = document.createElement("p"); d.className = "desc"; d.textContent = t.desc;
+      const pre = document.createElement("div"); pre.className = "msg-text"; pre.textContent = preencher(t.texto);
+      const btn = document.createElement("button"); btn.className = "copy-btn"; btn.textContent = "Copiar mensagem";
+      btn.onclick = async () => {
+        const txt = preencher(t.texto);
+        try { await navigator.clipboard.writeText(txt); }
+        catch (e) {
+          const ta = document.createElement("textarea");
+          ta.value = txt; document.body.appendChild(ta); ta.select();
+          document.execCommand("copy"); ta.remove();
+        }
+        btn.textContent = "Copiado! ✓"; btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = "Copiar mensagem"; btn.classList.remove("copied"); }, 2000);
+      };
+      card.append(h, d, pre, btn);
+      el.appendChild(card);
+    }
+  }
+}
+
+function renderContatos(filtro) {
+  const el = document.getElementById("contatos");
+  el.innerHTML = "";
+  const q = (filtro || "").toLowerCase();
+  for (const c of CONTATOS) {
+    if (q && !(c.nome.toLowerCase().includes(q) || c.cidade.toLowerCase().includes(q))) continue;
+    const div = document.createElement("div");
+    div.className = "contact";
+    const top = document.createElement("div"); top.className = "top";
+    const name = document.createElement("span"); name.className = "name"; name.textContent = c.n + ". " + c.nome;
+    const badge = document.createElement("span"); badge.className = "badge"; badge.textContent = "Versão " + c.versao;
+    top.append(name, badge);
+    const meta = document.createElement("div"); meta.className = "meta";
+    meta.textContent = c.cidade + " • " + (c.telefone ? c.telefone : "sem telefone") + (c.obs ? " — " + c.obs : "");
+    div.append(top, meta);
+    if (c.wa) {
+      const t = TEMPLATES.find(x => x.id === c.versao);
+      const a = document.createElement("a");
+      a.className = "wa-btn"; a.target = "_blank"; a.rel = "noopener";
+      a.textContent = "Abrir no WhatsApp (Versão " + c.versao + ")";
+      a.href = "https://wa.me/" + c.wa + "?text=" + encodeURIComponent(preencher(t.texto));
+      a.addEventListener("click", () => { a.href = "https://wa.me/" + c.wa + "?text=" + encodeURIComponent(preencher(t.texto)); });
+      div.appendChild(a);
+    } else {
+      const s = document.createElement("span");
+      s.className = "wa-btn disabled"; s.textContent = "Sem telefone — ir pelo site";
+      div.appendChild(s);
+    }
+    el.appendChild(div);
+  }
+  if (!el.children.length) el.innerHTML = "<p class='count'>Nenhum contato encontrado.</p>";
+}
+
+document.getElementById("nome").addEventListener("input", () => { renderMsgs(); renderContatos(document.getElementById("busca").value); });
+document.getElementById("usina").addEventListener("input", () => { renderMsgs(); renderContatos(document.getElementById("busca").value); });
+document.getElementById("busca").addEventListener("input", e => renderContatos(e.target.value));
+
+renderMsgs();
+renderContatos("");
+</script>
+</body>
+</html>
