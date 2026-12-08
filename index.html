@@ -34,6 +34,10 @@
   .contact .meta { color: #b8c4d6; font-size: 0.9rem; margin: 6px 0 10px; }
   .wa-btn { display: block; text-align: center; background: #25d366; color: #0a1628; font-weight: 700; text-decoration: none; padding: 11px; border-radius: 8px; }
   .wa-btn.disabled { background: #2a3d5c; color: #7d8ea8; pointer-events: none; }
+  .copy-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .mini-btn { flex: 1; background: #12233f; color: #d4af37; border: 1px solid #c9a227; font-weight: 700; font-size: 0.9rem; padding: 10px; border-radius: 8px; cursor: pointer; }
+  .mini-btn.copied { background: #2e9e5b; color: #fff; border-color: #2e9e5b; }
+  .mini-btn:disabled { opacity: 0.45; cursor: default; }
   .agreements { background: #12233f; border: 1px solid #c9a227; border-radius: 12px; padding: 14px; }
   .agreements ul { margin: 0; padding-left: 20px; line-height: 1.7; }
   .count { color: #b8c4d6; font-size: 0.9rem; }
@@ -147,6 +151,20 @@ function preencher(texto) {
     .replaceAll("[Usina]", usina || "[Usina]");
 }
 
+function copiarTexto(txt, btn, rotulo) {
+  const fazer = async () => {
+    try { await navigator.clipboard.writeText(txt); }
+    catch (e) {
+      const ta = document.createElement("textarea");
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      document.execCommand("copy"); ta.remove();
+    }
+    btn.textContent = "Copiado! ✓"; btn.classList.add("copied");
+    setTimeout(() => { btn.textContent = rotulo; btn.classList.remove("copied"); }, 2000);
+  };
+  return fazer;
+}
+
 function renderMsgs() {
   for (const grupo of ["primeiro", "retomada"]) {
     const el = document.getElementById(grupo === "primeiro" ? "msgs-primeiro" : "msgs-retomada");
@@ -190,6 +208,14 @@ function renderContatos(filtro) {
     const meta = document.createElement("div"); meta.className = "meta";
     meta.textContent = c.cidade + " • " + (c.telefone ? c.telefone : "sem telefone") + (c.obs ? " — " + c.obs : "");
     div.append(top, meta);
+    const row = document.createElement("div"); row.className = "copy-row";
+    const btnNome = document.createElement("button"); btnNome.className = "mini-btn"; btnNome.type = "button"; btnNome.textContent = "Copiar nome";
+    btnNome.onclick = copiarTexto(c.nome, btnNome, "Copiar nome");
+    const btnNum = document.createElement("button"); btnNum.className = "mini-btn"; btnNum.type = "button"; btnNum.textContent = "Copiar número";
+    if (c.telefone) { btnNum.onclick = copiarTexto(c.telefone, btnNum, "Copiar número"); }
+    else { btnNum.disabled = true; btnNum.textContent = "Sem número"; }
+    row.append(btnNome, btnNum);
+    div.appendChild(row);
     if (c.wa) {
       const t = TEMPLATES.find(x => x.id === c.versao);
       const a = document.createElement("a");
